@@ -2,20 +2,20 @@
 .SILENT :
 
 NAME			=	btc
-CXX				= c++
-CXXFLAGS	= -Wall -Wextra -Werror -std=c++98
-SRC     	= main.cpp Bitcoin.cpp
+CPP				= c++
+CPPFLAGS	= -Wall -Wextra -Werror -std=c++98
+SRC     	= main.cpp BitcoinExchange.cpp
 OBJ     	= $(SRC:.cpp=.o)
 RM      	= rm -f
 
-NC  	= \033[0m
+NC		= \033[0m
 GREEN	= \033[1;32m
 RED		= \033[1;31m
 
 all:    $(NAME)
 
 $(NAME): $(OBJ)
-	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
+	$(CPP) $(CPPFLAGS) $(OBJ) -o $(NAME)
 	@printf "$(GREEN)COMPILATION SUCCESSFUL$(NC)\n"
 
 clean:
@@ -25,4 +25,4 @@ fclean: clean
 	$(RM) $(NAME)
 	@printf "$(RED)REMOVING BINARY$(NC)\n"
 
-re: fclean all
+re: fclean clean all
