@@ -15,6 +15,8 @@ class BitcoinExchange {
 		BitcoinExchange &operator=(const BitcoinExchange &rhs);
 		~BitcoinExchange();
 
+		void ftReadCsvFile(const std::string &filename);
+
 };
 
 #endif
