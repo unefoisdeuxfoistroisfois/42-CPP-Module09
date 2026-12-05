@@ -9,6 +9,7 @@ class BitcoinExchange {
 	private : 
 		std::map<std::string, double> _exchangeRates;
 		void ftParseCsvLine(const std::string &line);
+		void ftParseInputLine(const std::string &line);
 
 	public : 
 		BitcoinExchange();
@@ -17,6 +18,7 @@ class BitcoinExchange {
 		~BitcoinExchange();
 
 		void ftReadCsvFile(const std::string &filename);
+		void ftReadInputFile(const std::string &filename);
 
 };
 
