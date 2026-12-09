@@ -61,8 +61,7 @@ void RPN::ftCalculator(const char *expression){
 				res = wideLeft / right;
 			}
 			// La pile stocke des int, donc vérifier les bornes avant la conversion.
-			if (res < std::numeric_limits<int>::min()
-				|| res > std::numeric_limits<int>::max()){
+			if (res < std::numeric_limits<int>::min() || res > std::numeric_limits<int>::max()){
 				throw std::runtime_error("Error");
 			}
 			stackNumbers.push(static_cast<int>(res));
