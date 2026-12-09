@@ -11,7 +11,7 @@ int main(int argc, char **argv) {
 	try {
 		PmergeMe sorter;
 		sorter.ftRun(argc - 1, argv + 1);
-	} catch (const std::exception &) {
+	} catch (const std::exception &e) {
 		std::cerr << "Error" << std::endl;
 		return (-1);
 	}
