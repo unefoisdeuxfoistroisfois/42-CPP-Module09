@@ -8,8 +8,7 @@
 BitcoinExchange::BitcoinExchange(){
 }
 
-BitcoinExchange::BitcoinExchange(const BitcoinExchange &src)
-	: _exchangeRates(src._exchangeRates){
+BitcoinExchange::BitcoinExchange(const BitcoinExchange &src) : _exchangeRates(src._exchangeRates){
 }
 
 BitcoinExchange &BitcoinExchange::operator=(const BitcoinExchange &rhs){
