@@ -133,7 +133,7 @@ void BitcoinExchange::ftReadInputFile(const std::string &filename){
 void BitcoinExchange::ftParseCsvLine(const std::string &line){
 	std::string::size_type comma = line.find(','); // stock pos de la virgule
 
-  if (comma == std::string::npos){ //no position
+	if (comma == std::string::npos){ //no position
 		throw (std::runtime_error("Missing the comma in database"));
 	}
 	
