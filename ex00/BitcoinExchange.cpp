@@ -97,16 +97,15 @@ void BitcoinExchange::ftParseInputLine(const std::string &line){
 		return ;
 	}
 
-	// Le format AAAA-MM-JJ permet à la map de trier les dates par ordre chronologique.
-	// lower_bound donne la première date égale ou postérieure à la date demandée.
+	// Le format AAAA-MM-JJ permet à la map de trier les dates par ordre chronologique
 	std::map<std::string, double>::const_iterator rate = this->_exchangeRates.lower_bound(date);
 	if (rate == this->_exchangeRates.end() || rate->first != date) {
 		if (rate == this->_exchangeRates.begin()) {
 			std::cerr << "Error: no exchange rate available for " << date << std::endl;
 			return;
 		}
-		// L'entrée précédente est la date disponible la plus proche avant la demande.
-		--rate;
+		// L'entrée précédente est la date disponible la plus proche avant la demande
+		rate--;
 	}
 
 	std::cout << date << " => " << quantity << " = " << quantity * rate->second << std::endl;
