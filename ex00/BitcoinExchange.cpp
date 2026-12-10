@@ -155,7 +155,7 @@ void BitcoinExchange::ftReadCsvFile(const std::string &filename){
 	std::ifstream file(filename.c_str());
 	
 	if (file.is_open() == false){
-		throw std::runtime_error("Could not open database");
+		throw (std::runtime_error("Could not open database"));
 	}
 	
 	std::string line;
