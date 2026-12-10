@@ -29,8 +29,8 @@ void BitcoinExchange::ftParseInputLine(const std::string &line){
 		std::cerr << "Error: bad input => " << line << std::endl;
 		return ;
 	}
-
-  std::string date = line.substr(0, sep);
+	
+	std::string date = line.substr(0, sep);
 	while (!date.empty() && date[date.size() - 1] == ' ') {
 		date.erase(date.size() - 1);
 	}
@@ -74,9 +74,8 @@ void BitcoinExchange::ftParseInputLine(const std::string &line){
 		std::cerr << "Error: bad input => " << line << std::endl;
 		return;
 	}
-
-  std::string valueText = line.substr(sep + 1);
-
+	
+	std::string valueText = line.substr(sep + 1);
 	const char *start = valueText.c_str();
 	char *end = NULL;
 
@@ -137,10 +136,10 @@ void BitcoinExchange::ftParseCsvLine(const std::string &line){
   if (comma == std::string::npos){ //no position
 		throw (std::runtime_error("Missing the comma in database"));
 	}
-
-  std::string date = line.substr(0, comma);
-  std::string rateText = line.substr(comma + 1);
-
+	
+	std::string date = line.substr(0, comma);
+	std::string rateText = line.substr(comma + 1);
+	
 	const char *start = rateText.c_str();
 	char *end = NULL;
 
@@ -155,25 +154,24 @@ void BitcoinExchange::ftParseCsvLine(const std::string &line){
 
 void BitcoinExchange::ftReadCsvFile(const std::string &filename){
 	std::ifstream file(filename.c_str());
-
+	
 	if (file.is_open() == false){
-    throw std::runtime_error("Could not open database");
+		throw std::runtime_error("Could not open database");
 	}
-
+	
 	std::string line;
 
 	// si premier ligne vide
 	if (!(std::getline(file,line))){
-    throw (std::runtime_error("Database is empty"));
+		throw (std::runtime_error("Database is empty"));
 	}
 
 	// si premeir ligne == date,exchange_rate
 	if (line != "date,exchange_rate"){
-    throw (std::runtime_error("Invalide database header"));
+		throw (std::runtime_error("Invalide database header"));
 	}
-
+	
 	while (std::getline(file, line)){
-    ftParseCsvLine(line);
+		ftParseCsvLine(line);
 	}
-
 }
